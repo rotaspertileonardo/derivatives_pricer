@@ -3,6 +3,7 @@ import numpy as np
 from scipy.stats import norm
 
 
+
 def black_scholes(S, K, T, r, sigma, option_type="call"):
     """
     Black-Scholes pricing for European call and put options.
