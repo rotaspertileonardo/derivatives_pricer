@@ -22,7 +22,41 @@ def test_binomial_call_put_parity():
     assert call - put == pytest.approx(expected, abs=1e-8)
 
 
-
 def test_invalid_option_type():
     with pytest.raises(ValueError):
         binomial_tree(100, 100, 1, 0.05, 0.20, 100, "binary")
+
+def test_american_put_is_at_least_european_put():
+    european = binomial_tree(
+        100, 100, 1, 0.05, 0.20, 200,
+        "put", "european"
+    )
+
+    american = binomial_tree(
+        100, 100, 1, 0.05, 0.20, 200,
+        "put", "american"
+    )
+
+    assert american >= european
+
+
+def test_american_call_equals_european_call_without_dividends():
+    european = binomial_tree(
+        100, 100, 1, 0.05, 0.20, 200,
+        "call", "european"
+    )
+
+    american = binomial_tree(
+        100, 100, 1, 0.05, 0.20, 200,
+        "call", "american"
+    )
+
+    assert american == pytest.approx(european, abs=1e-8)
+
+
+def test_invalid_exercise_style():
+    with pytest.raises(ValueError):
+        binomial_tree(
+            100, 100, 1, 0.05, 0.20, 100,
+            "call", "bermudan"
+        )
